@@ -87,6 +87,8 @@ _CARRIER_NAMES = {
     "bpost": "bpost",
     # amazon.com (#66).
     "usps": "USPS",
+    # amazon.de, a marketplace parcel from China.
+    "sunyou": "SunYou",
 }
 
 # Status texts we have already warned about, so each unmapped one is logged

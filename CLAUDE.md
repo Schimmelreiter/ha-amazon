@@ -513,19 +513,19 @@ which exposes more (delivery window, pickup point, full history).
 - **Mapping is a fixed table** from Amazon `carrier_code` to HA domain
   (`DHL_CONNECT -> dhl`, `COLIS_PRIVE_BELU -> colis_prive`,
   `DRAGONFLY -> dragonfly`, `BPOST -> bpost`, `USPS -> usps`, #66,
-  `LA_POSTE -> laposte`, #74), looked up in lower case
+  `LA_POSTE -> laposte`, #74, `SUNYOU -> sunyou`, amazon.de 2026-12-10,
+  written `Sunyou` there), looked up in lower case
   because Amazon's casing of a code varies. `_CARRIER_NAMES` is keyed the
   same way and gives the carrier's own spelling (`bpost`, not the title-case
   fallback `Bpost`), so the aggregator's dedupe matches. DHL goes to `dhl`, never `dhl_nl` (no
-  `track_parcel` there). `DPDDE` (DPD Germany, #41) is named `DPD` but
-  deliberately not in the table: `dpd.track_parcel` only adds to a myDPD app
-  account and refuses DPD Germany, so a German user would get a Repair issue
-  and refused hand-offs. Add it once ha-dpd takes a DPD Germany number.
+  `track_parcel` there). `DPDDE` (DPD Germany, #41) is named `DPD` and goes
+  to `dpd` too: `dpd.track_parcel` takes a DPD Germany number onto a
+  my.dpd.de account (it used to refuse it, which kept DPDDE out of the table).
   amazon.nl's and amazon.fr's plain `DPD` (#72, #73) is named `DPD` as well
   and **is** in the table (`DPD -> dpd`, maintainer decision, 2026-11-30):
   `dpd.track_parcel` adds it to a myDPD account on DPD's general transport,
   which covers NL and FR; confirmed on one DPD-NL parcel, not yet via Amazon.
-  A user whose only DPD entry is DE, PL or AT gets the refusal path (one
+  A user whose only DPD entry is PL or AT gets the refusal path (one
   warning, the parcel stays here). On amazon.ca, a tracking page names the courier
   plainly as `Intelcom` rather than by an Amazon code; `account/pages.py`'s
   `_CARRIER_ALIASES` folds it into `DRAGONFLY` before it reaches this table,

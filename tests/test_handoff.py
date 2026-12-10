@@ -221,10 +221,30 @@ async def test_dpd_without_its_service_raises_no_issue(hass):
     assert _incoming(hass) == "1"
 
 
-async def test_dpd_germany_is_not_handed_off(hass):
+async def test_dpd_germany_goes_to_dpd_without_an_issue(hass):
+    # #41: dpd.track_parcel takes a DPD Germany number onto a my.dpd.de account.
     dpd = _register(hass, "dpd", "track_parcel")
     await _setup(hass, [_record("01234567890123", "DPDDE")])
-    assert dpd == []
+    assert dpd == [{"tracking_code": "01234567890123", "contents": CONTENTS}]
+    assert _incoming(hass) == "0"
+
+
+async def test_dpd_germany_without_its_service_raises_no_issue(hass):
+    await _setup(hass, [_record("01234567890123", "DPDDE")])
+    assert not ir.async_get(hass).issues
+    assert _incoming(hass) == "1"
+
+
+async def test_a_sunyou_parcel_goes_to_sunyou(hass):
+    sunyou = _register(hass, "sunyou", "track_parcel")
+    await _setup(hass, [_record("SYDE000000000", "Sunyou")])
+    assert sunyou == [{"tracking_code": "SYDE000000000", "contents": CONTENTS}]
+    assert _incoming(hass) == "0"
+
+
+async def test_sunyou_without_its_service_raises_its_issue(hass):
+    await _setup(hass, [_record("SYDE000000000", "Sunyou")])
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id("sunyou")) is not None
     assert _incoming(hass) == "1"
 
 

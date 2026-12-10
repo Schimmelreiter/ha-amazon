@@ -218,12 +218,17 @@ HAND_OFF_CARRIERS = {
     "bpost": ("bpost", "bpost", "bpost"),
     "usps": ("usps", "USPS", "usps"),
     "la_poste": ("laposte", "La Poste", "laposte"),
-    # amazon.nl and amazon.fr's plain DPD (#72, #73); not DPDDE, see below.
+    # amazon.nl and amazon.fr's plain DPD (#72, #73).
     "dpd": ("dpd", "DPD", "dpd"),
+    # amazon.de's DPD Germany (#41): dpd.track_parcel takes a DPD Germany
+    # number onto a my.dpd.de account.
+    "dpdde": ("dpd", "DPD", "dpd"),
+    # amazon.de, a marketplace parcel from China (seen 2026-12-10).
+    "sunyou": ("sunyou", "SunYou", "sunyou"),
 }
 # Handed off when the carrier can take a code, but never a Repair issue when it
 # cannot: USPS only takes codes with an API key, which most users won't set up,
-# and DPD only adds a code to a myDPD account the user may not have.
+# and DPD only adds a code to a myDPD or my.dpd.de account the user may not have.
 HAND_OFF_WITHOUT_ISSUE = frozenset({"usps", "dpd"})
 # Account-based integrations that already list the carrier's parcels without a
 # hand-off: with one of them set up, the carrier is not "missing". A bpost
