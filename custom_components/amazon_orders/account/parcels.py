@@ -89,6 +89,11 @@ _CARRIER_NAMES = {
     "usps": "USPS",
     # amazon.de, a marketplace parcel from China.
     "sunyou": "SunYou",
+    # LOKAL, vermutet.
+    "hermes": "Hermes", "hermes_de": "Hermes", "hermesde": "Hermes",
+    "gls": "GLS", "gls_de": "GLS", "glsde": "GLS",
+    "ups": "UPS", "ups_de": "UPS", "upsde": "UPS",
+    "dpd_de": "DPD",
 }
 
 # Status texts we have already warned about, so each unmapped one is logged
