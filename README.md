@@ -120,7 +120,7 @@ So when a carrier has its own integration in the
 [ha-parcel-integrations](https://ha-parcel-integrations.github.io/carriers/)
 family and you have it set up, this integration hands the parcel over to it and
 stops listing it, so you do not see it twice. Today that covers
-**DHL** (the `dhl` integration), **Colis Privé**, **Dragonfly**, **La Poste**,
+**DHL** (the `dhl` integration), **Colis Privé**, **Dragonfly**, **Equick**, **La Poste**,
 **DPD** (a myDPD account, or a my.dpd.de account for DPD Germany; no repair
 notice asks you to add DPD), **SunYou** (marketplace parcels from China), **bpost**
 (a bpost hub set up for your postal code; with only a My bpost account the
