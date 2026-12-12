@@ -645,6 +645,10 @@ def test_carrier_names(caplog):
         assert normalize_parcel(raw)["carrier"] == "bpost"
     raw["carrier_code"] = "USPS"
     assert normalize_parcel(raw)["carrier"] == "USPS"
+    raw["carrier_code"] = "DEUTSCHE_POST"
+    assert normalize_parcel(raw)["carrier"] == "Deutsche Post"
+    raw["carrier_code"] = "Equick"
+    assert normalize_parcel(raw)["carrier"] == "Equick"
     assert "carrier_code=" not in caplog.text
     raw["carrier_code"] = "SOME_NEW_CARRIER"
     assert normalize_parcel(raw)["carrier"] == "Some New Carrier"
@@ -868,6 +872,19 @@ async def test_untrackable_shipment_counts_as_delivered_on_its_promised_day(hass
             datetime.fromisoformat(raw["promised_on"]).date()
         ).isoformat()
     )
+
+
+def test_untrackable_shipment_past_its_promise_counts_as_delivered():
+    # #108: Amazon flags the promised day as passed and reads "UNTRACKABLE".
+    raw = _untrackable_record(64)
+    raw["order_status"] = "Était prévu le 8 octobre"
+    raw["page_state"] = {
+        "shortStatus": "UNTRACKABLE",
+        "exceptionStateIdentifier": "UNTRACKABLE_POST_PROMISED_DELIVERY_DATE",
+    }
+    parcel = normalize_parcel(raw)
+    assert parcel["status"] is ParcelStatus.DELIVERED
+    assert parcel["delivered_at"] is not None
 
 
 def test_untrackable_shipment_without_a_promised_day_stays_in_transit():

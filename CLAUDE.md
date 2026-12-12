@@ -263,10 +263,12 @@ the structured state a response carries over anything meant for display.
   warns once even when the timeline resolves the status (maintainer decision): that warning is
   how the milestone map grows, so don't silence it.
 - **An untrackable shipment is assumed delivered** (#47, maintainer decision):
-  a shipment the page flags as untrackable but still expected
-  (`UNTRACKABLE_EXPECTED_DELIVERED`, an amazon.de letter without tracking)
-  otherwise stays `in_transit` for good. Its promise
-  names a day ("Wahrscheinlich 14. Oktober zugestellt"), read forward from the
+  a shipment the page flags as untrackable (`UNTRACKABLE_STATES`: still
+  expected, an amazon.de letter without tracking; or past its promised day
+  with short status `UNTRACKABLE`, an amazon.fr parcel never scanned, #108)
+  otherwise stays `in_transit` or `unknown` for good. Its promise
+  names a day ("Wahrscheinlich 14. Oktober zugestellt", "Était prévu le
+  8 octobre"), read forward from the
   order date into `raw["promised_on"]`; once that day is more than
   `UNTRACKABLE_GRACE` (3 days) past, the status is `delivered` ahead of the
   milestone, and `delivered_at` is that day, never empty, because the
@@ -513,8 +515,8 @@ which exposes more (delivery window, pickup point, full history).
 - **Mapping is a fixed table** from Amazon `carrier_code` to HA domain
   (`DHL_CONNECT -> dhl`, `COLIS_PRIVE_BELU -> colis_prive`,
   `DRAGONFLY -> dragonfly`, `BPOST -> bpost`, `USPS -> usps`, #66,
-  `LA_POSTE -> laposte`, #74, `SUNYOU -> sunyou`, amazon.de 2026-12-10,
-  written `Sunyou` there), looked up in lower case
+  `LA_POSTE -> laposte`, #74, `EQUICK -> equick`, #89, `SUNYOU -> sunyou`,
+  amazon.de 2026-12-10, written `Sunyou` there), looked up in lower case
   because Amazon's casing of a code varies. `_CARRIER_NAMES` is keyed the
   same way and gives the carrier's own spelling (`bpost`, not the title-case
   fallback `Bpost`), so the aggregator's dedupe matches. DHL goes to `dhl`, never `dhl_nl` (no
@@ -554,6 +556,12 @@ which exposes more (delivery window, pickup point, full history).
   The 4-digit shape rests on the carrier's API, not yet on an Amazon page.
   Without a Colis Privé hub for that postcode the call is refused and the
   parcel stays here.
+- **Named, not handed off:** `DEUTSCHE_POST` (#89, amazon.de) is letter mail
+  without a tracking id.
+- **`Equick -> equick`** (#89, amazon.de, maintainer decision): handed off
+  before a real Amazon parcel has shown that its tracking id is the code
+  Equick knows. If Equick keeps reading such a code as not found, that is the
+  first thing to check.
 - **Hand off only when `hass.services.has_service(domain, "track_parcel")`**,
   and only after `EVENT_HOMEASSISTANT_STARTED`: during startup the carrier may
   not have registered its service yet, which would read as "not installed".

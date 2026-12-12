@@ -225,6 +225,8 @@ HAND_OFF_CARRIERS = {
     "dpdde": ("dpd", "DPD", "dpd"),
     # amazon.de, a marketplace parcel from China (seen 2026-12-10).
     "sunyou": ("sunyou", "SunYou", "sunyou"),
+    # amazon.de (#89).
+    "equick": ("equick", "Equick", "equick"),
 }
 # Handed off when the carrier can take a code, but never a Repair issue when it
 # cannot: USPS only takes codes with an API key, which most users won't set up,
