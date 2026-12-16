@@ -227,6 +227,8 @@ HAND_OFF_CARRIERS = {
     "sunyou": ("sunyou", "SunYou", "sunyou"),
     # amazon.de (#89).
     "equick": ("equick", "Equick", "equick"),
+    # amazon.it (#110).
+    "poste_italiane": ("poste_italiane", "Poste Italiane", "poste-italiane"),
     # LOKAL, vermutete Kennungen (noch auf keiner Sendung gesehen).
     "hermes": ("hermes", "Hermes", "hermes"),
     "hermes_de": ("hermes", "Hermes", "hermes"),

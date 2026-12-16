@@ -22,7 +22,7 @@ you act in one of these areas:
 | touch entities, sensors, config/options flow, coordinator, diagnostics, translations | *Home Assistant developer docs* (its table points on to the canonical HA page — don't rely on memory) |
 | add/rename a parcel field, a `ParcelStatus`, or a bus event; change the sort/first-refresh; touch unmapped-status logging | *Parcel contract* — exact key set, units, sort, events + suppression; `tests/account/test_parcels.py::test_normalize_publishes_exactly_the_canonical_keys` guards the key set |
 | change which optional field this carrier populates vs. always returns `None` | Update `const.py`'s `CAPABILITIES` in the same commit — it feeds the comparison table on the docs site, so a field that starts (or stops) coming back non-null and isn't reflected there is a wrong claim on the website, not just a stale comment. If this carrier has more than one backend (a country-specific transport, not just a config option) with genuinely different field support, `CAPABILITIES` should be a `CAPABILITIES_BY_VARIANT` dict instead — one frozenset per backend, so a field only some backends populate doesn't get silently intersected away or overclaimed for the rest. A field you could not verify (no real parcel yet) goes in `PENDING_CAPABILITIES` instead of being left out — the site then says "awaiting data" rather than claiming the API never exposes it; move it into `CAPABILITIES` once confirmed |
-| ship anything while below 1.0.0 (unconfirmed data) | *Pre-1.0 releases* — one-shot WARNINGs for every guessed shape/code |
+| ship anything that rests on unconfirmed data | *Unconfirmed data* — one-shot WARNINGs for every guessed shape/code |
 | consider "fixing" a lint/pattern the skill flags (poll interval, inline client, sync requests) | *Deliberate skill divergences* — likely intentional, don't re-flag |
 | commit, bump, tag, release, or write release notes; add a feature without a test | *Workflow / Commits / Versioning / Testing* |
 
@@ -241,11 +241,12 @@ the structured state a response carries over anything meant for display.
   with nothing to read at all (no status text, no tracking page) warns once
   per shipment with its order date (`raw["placed_on"]`) and item count
   instead (#93): no id or title, but enough to find the order. Cancelled,
-  returned and refunded lines are skipped at parse time. The vocabulary has a
+  returned, refunded and digital (amazon.de's `Deine digitale Bestellung ist
+  bereit`, #112) lines are skipped at parse time. The vocabulary has a
   confirmed table (English, plus the Dutch seen on amazon.com.be and amazon.nl, including the
   `retourzending gestart`/`voltooid` return lines, #94, the French
   seen on amazon.fr, the German delivered wording a reporter confirmed on
-  amazon.de, amazon.de's `erwartet` (#88, #96) and `erstattet`, a refunded order (#99), and amazon.es's `llega`/`llegará`, which are `in_transit` like
+  amazon.de, amazon.de's `erwartet` (#88, #96) and `erstattet`, a refunded order (#99), its `vorbestellt`, a pre-order and so `registered` (#111), and amazon.es's `llega`/`llegará`, which are `in_transit` like
   `arriving` because they show before the parcel leaves the depot, and
   `entregado`, #48; amazon.it's `consegnato`, `rimborsato` and `reso completo`,
   #106; amazon.com's `now arriving`, a revised estimate that also
@@ -515,7 +516,8 @@ which exposes more (delivery window, pickup point, full history).
 - **Mapping is a fixed table** from Amazon `carrier_code` to HA domain
   (`DHL_CONNECT -> dhl`, `COLIS_PRIVE_BELU -> colis_prive`,
   `DRAGONFLY -> dragonfly`, `BPOST -> bpost`, `USPS -> usps`, #66,
-  `LA_POSTE -> laposte`, #74, `EQUICK -> equick`, #89, `SUNYOU -> sunyou`,
+  `LA_POSTE -> laposte`, #74, `EQUICK -> equick`, #89,
+  `POSTE_ITALIANE -> poste_italiane`, #110, `SUNYOU -> sunyou`,
   amazon.de 2026-12-10, written `Sunyou` there), looked up in lower case
   because Amazon's casing of a code varies. `_CARRIER_NAMES` is keyed the
   same way and gives the carrier's own spelling (`bpost`, not the title-case
@@ -558,6 +560,11 @@ which exposes more (delivery window, pickup point, full history).
   parcel stays here.
 - **Named, not handed off:** `DEUTSCHE_POST` (#89, amazon.de) is letter mail
   without a tracking id.
+- **`POSTE_ITALIANE -> poste_italiane`** (#110, maintainer decision): not an
+  Amazon code but our alias for amazon.it's header `Consegna con Poste
+  Italiane`, matched whole like `La Poste`. Handed off before a real parcel has
+  shown that Amazon's tracking id is the code Poste Italiane knows;
+  `poste_italiane` accepts any code, so a wrong one reads as not found there.
 - **`Equick -> equick`** (#89, amazon.de, maintainer decision): handed off
   before a real Amazon parcel has shown that its tracking id is the code
   Equick knows. If Equick keeps reading such a code as not found, that is the
