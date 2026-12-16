@@ -94,6 +94,8 @@ _CARRIER_NAMES = {
     "deutsche_post": "Deutsche Post",
     # amazon.de (#89): a cross-border forwarder from China.
     "equick": "Equick",
+    # amazon.it (#110).
+    "poste_italiane": "Poste Italiane",
     # amazon.de, a marketplace parcel from China.
     "sunyou": "SunYou",
 }
