@@ -258,6 +258,12 @@ async def test_a_sunyou_parcel_goes_to_sunyou(hass):
     assert _incoming(hass) == "0"
 
 
+async def test_a_topyou_parcel_goes_to_topyou(hass):
+    topyou = _register(hass, "topyou", "track_parcel")
+    await _setup(hass, [_record("TYZRB0000000001YQ", "Topyou")])
+    assert topyou == [{"tracking_code": "TYZRB0000000001YQ", "contents": CONTENTS}]
+
+
 async def test_sunyou_without_its_service_raises_its_issue(hass):
     await _setup(hass, [_record("SYDE000000000", "Sunyou")])
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id("sunyou")) is not None

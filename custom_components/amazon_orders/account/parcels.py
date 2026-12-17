@@ -98,6 +98,7 @@ _CARRIER_NAMES = {
     "poste_italiane": "Poste Italiane",
     # amazon.de, a marketplace parcel from China.
     "sunyou": "SunYou",
+    "topyou": "Topyou",
     # LOKAL, vermutet.
     "hermes": "Hermes", "hermes_de": "Hermes", "hermesde": "Hermes",
     "gls": "GLS", "gls_de": "GLS", "glsde": "GLS",
