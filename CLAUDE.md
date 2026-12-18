@@ -517,8 +517,9 @@ which exposes more (delivery window, pickup point, full history).
   (`DHL_CONNECT -> dhl`, `COLIS_PRIVE_BELU -> colis_prive`,
   `DRAGONFLY -> dragonfly`, `BPOST -> bpost`, `USPS -> usps`, #66,
   `LA_POSTE -> laposte`, #74, `EQUICK -> equick`, #89,
-  `POSTE_ITALIANE -> poste_italiane`, #110, `SUNYOU -> sunyou`,
-  amazon.de 2026-12-10, written `Sunyou` there), looked up in lower case
+  `POSTE_ITALIANE -> poste_italiane`, #110, `YUNEXPRESS -> yunexpress`,
+  #29, `SUNYOU -> sunyou`, amazon.de 2026-12-10, written `Sunyou` there),
+  looked up in lower case
   because Amazon's casing of a code varies. `_CARRIER_NAMES` is keyed the
   same way and gives the carrier's own spelling (`bpost`, not the title-case
   fallback `Bpost`), so the aggregator's dedupe matches. DHL goes to `dhl`, never `dhl_nl` (no
@@ -565,6 +566,10 @@ which exposes more (delivery window, pickup point, full history).
   Italiane`, matched whole like `La Poste`. Handed off before a real parcel has
   shown that Amazon's tracking id is the code Poste Italiane knows;
   `poste_italiane` accepts any code, so a wrong one reads as not found there.
+- **`YunExpress -> yunexpress`** (#29, amazon.ca): Amazon names it plainly, so
+  it is no guess and needs no alias. Handed off before a real Amazon parcel has
+  shown that its tracking id is the code YunExpress knows; `yunexpress` accepts
+  any code, so a wrong one reads as not found there.
 - **`Equick -> equick`** (#89, amazon.de, maintainer decision): handed off
   before a real Amazon parcel has shown that its tracking id is the code
   Equick knows. If Equick keeps reading such a code as not found, that is the
@@ -604,8 +609,9 @@ which exposes more (delivery window, pickup point, full history).
   `track_parcel`, or the call is refused and the parcel stays here. A later
   `update_contents` here is not pushed on: the carrier is the authority.
 - **Handed-off codes are remembered** per entry (code -> domain + hand-off
-  time + the package's order/shipment/package key when Amazon names it), so the service is not called every poll and the parcel stays hidden
-  here. A code is forgotten only when it is missing from the order list
+  time + the package's order/shipment/package key when Amazon names it), so
+  the service is not called every poll and the parcel stays hidden here. A
+  code is forgotten only when it is missing from the order list
   **and** was handed off more than `FORGET_AFTER` (30 days) ago.
 - **Carrier in the table but not set up:** one Repair issue **per carrier
   domain** (not per parcel, not per entry), linking to that carrier's page on

@@ -104,6 +104,8 @@ _CARRIER_NAMES = {
     "gls": "GLS", "gls_de": "GLS", "glsde": "GLS",
     "ups": "UPS", "ups_de": "UPS", "upsde": "UPS",
     "dpd_de": "DPD",
+    # amazon.ca (#29): a cross-border forwarder from China.
+    "yunexpress": "YunExpress",
 }
 
 # Status texts we have already warned about, so each unmapped one is logged

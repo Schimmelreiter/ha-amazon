@@ -242,6 +242,8 @@ HAND_OFF_CARRIERS = {
     "ups_de": ("ups", "UPS", "ups"),
     "upsde": ("ups", "UPS", "ups"),
     "dpd_de": ("dpd", "DPD", "dpd"),
+    # amazon.ca (#29).
+    "yunexpress": ("yunexpress", "YunExpress", "yunexpress"),
 }
 # Handed off when the carrier can take a code, but never a Repair issue when it
 # cannot: USPS only takes codes with an API key, which most users won't set up,
