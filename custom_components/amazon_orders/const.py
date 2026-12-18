@@ -229,6 +229,8 @@ HAND_OFF_CARRIERS = {
     "equick": ("equick", "Equick", "equick"),
     # amazon.it (#110).
     "poste_italiane": ("poste_italiane", "Poste Italiane", "poste-italiane"),
+    # amazon.ca (#29).
+    "yunexpress": ("yunexpress", "YunExpress", "yunexpress"),
 }
 # Handed off when the carrier can take a code, but never a Repair issue when it
 # cannot: USPS only takes codes with an API key, which most users won't set up,
@@ -239,3 +241,4 @@ HAND_OFF_WITHOUT_ISSUE = frozenset({"usps", "dpd"})
 # account entry shares the bpost domain but has no track_parcel service.
 HAND_OFF_COVERED_BY = {"dhl": ("dhl_nl",), "bpost": ("bpost",)}
 SERVICE_TRACK_PARCEL = "track_parcel"
+SERVICE_UNTRACK_PARCEL = "untrack_parcel"

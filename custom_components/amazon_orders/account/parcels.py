@@ -98,6 +98,8 @@ _CARRIER_NAMES = {
     "poste_italiane": "Poste Italiane",
     # amazon.de, a marketplace parcel from China.
     "sunyou": "SunYou",
+    # amazon.ca (#29): a cross-border forwarder from China.
+    "yunexpress": "YunExpress",
 }
 
 # Status texts we have already warned about, so each unmapped one is logged
